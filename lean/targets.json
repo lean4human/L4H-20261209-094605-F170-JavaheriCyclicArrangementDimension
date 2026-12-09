@@ -24,6 +24,30 @@
           "value": "本猜想询问，在常值元组处由二阶变分得到的维数上界，能否精确刻画循环不等式对所有非负元组成立的维数范围。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is valid and explicitly belongs to the threshold set. The axis cases use 0⁰=1 and N*=1 for admitted parameters. The threshold comparison is weak, and the line a+b=1 is excluded.",
+        "correspondence": {
+          "conclusion": "Both extremum specifications are realized and their values coincide for every admitted pair, which is the universal equality in Conjecture 1.3.",
+          "correspondence": "The Lean formula has the product, powers, cyclic order and direction in (1.1). Discreteness and the nonempty bounded dimension sets identify the named maxima with the Lean order predicates on the source domain.",
+          "definitions": "Equation (1.1) uses cyclic succession, distinct roles for powers a and b, and c=(a+b+1)/2. The target takes the least upper bound of valid dimensions and the greatest dimension within the sine threshold.",
+          "hypotheses": "Take any real a,b≥0 with a+b≠1. A candidate positive dimension is valid exactly when the formula holds for every ordered nonnegative real tuple of that dimension.",
+          "reviewer": "site-review-FnY0tDTfxbM8m7LmsSWH96xSvWH8kAvXtguKN03RoAQ",
+          "scope": "The proposition covers all of Conjecture 1.3. Theorem 1.2 gives the upper bound. The four-variable square-root triangle prediction in §8 has a separate Lean4Human problem.",
+          "source_statement": "Mohammad Javaheri, arXiv:2610.33653v1, §1, p. 2, Conjecture 1.3. Equation (1.1) and N are defined on p. 1. Theorem 1.2 defines N* on p. 2."
+        },
+        "dependencies": "Mathlib supplies finite sums, real powers and sine, cyclic rotation and order predicates. Equation (1.1), Theorem 1.2 and Proposition 4.1 supply the mathematical correspondence. The proof submission cites a pinned TrureTuring theorem.",
+        "domains": "The parameters and entries are real. Fin n indexes ordered tuples for positive natural n. The valid supremum is in the extended naturals and the finite threshold maximum is in the naturals.",
+        "evidence": {
+          "audit_sha256": "d4b948eb3077c3b6030e968ab2ef2a2f368480c1d3bf247568cdf5e33eef5a41",
+          "owner_pull_request": 1,
+          "proposal_sha256": "928c00f1a48b7c88acf35877b770c2afd05732f3bf90a11fbafdc851a910d5ef"
+        },
+        "nonvacuity": "Both dimension sets contain one. The threshold eventually fails as the sine term tends to zero and the left side is positive. The equality at (1,1) and the violation at (6,1) concern admitted pairs.",
+        "preparer": "site-publication-0c3016e45067a1248fdc828c4ef7e48a66c59f7f",
+        "reviewer": "site-review-FnY0tDTfxbM8m7LmsSWH96xSvWH8kAvXtguKN03RoAQ",
+        "source_sha256": "fc65db23101679303f41a462fa5880021c9d06747de1cd2984f588ee38eb03c2",
+        "target_digest": "15ca439a143dcae1aae4f4bb950b2238841f3119729b6cee69bb10d7e2b93731"
+      },
       "source": {
         "authors": [
           "Mohammad Javaheri"
@@ -34,7 +58,7 @@
         "revision": "0c3016e45067a1248fdc828c4ef7e48a66c59f7f",
         "sha256": "fc65db23101679303f41a462fa5880021c9d06747de1cd2984f588ee38eb03c2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "15ca439a143dcae1aae4f4bb950b2238841f3119729b6cee69bb10d7e2b93731"
     }
   }
