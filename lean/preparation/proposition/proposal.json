@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a,b\\ge 0$ be real with $a+b\\ne 1$, and set $c=(a+b+1)/2$.",
+      "id": "parameters-and-exponent",
+      "lean_fragment": "noncomputable def JavaheriCyclicArrangement.c (a b : ℝ) : ℝ := (a + b + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left(\\sum_{i=1}^{n}x_i\\right)\n\\left(\\sum_{i=1}^{n}x_i^a x_{i+1}^b\\right)\n\\le \\left(\\sum_{i=1}^{n}x_i^c\\right)^2 .",
+      "id": "cyclic-inequality",
+      "lean_fragment": "def JavaheriCyclicArrangement.arrangementInequality\n    (a b : ℝ) (n : ℕ) (x : Fin n → ℝ) : Prop :=\n  (∑ i : Fin n, x i) *\n      (∑ i : Fin n, Real.rpow (x i) a * Real.rpow (x (finRotate n i)) b) ≤\n    (∑ i : Fin n, Real.rpow (x i) (JavaheriCyclicArrangement.c a b)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tuple is in its given cyclic order, with $x_{n+1}=x_1$. Zero exponents and zero coordinates are allowed, using $0^0=1$.",
+      "id": "cyclic-order-and-zero-powers",
+      "lean_fragment": "  (∑ i : Fin n, x i) *\n      (∑ i : Fin n, Real.rpow (x i) a * Real.rpow (x (finRotate n i)) b) ≤\n    (∑ i : Fin n, Real.rpow (x i) (JavaheriCyclicArrangement.c a b)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $n$ is valid for $(a,b)$ if every tuple $x_1,\\dots,x_n\\ge 0$ satisfies\n\n$$\n\\left(\\sum_{i=1}^{n}x_i\\right)\n\\left(\\sum_{i=1}^{n}x_i^a x_{i+1}^b\\right)\n\\le \\left(\\sum_{i=1}^{n}x_i^c\\right)^2 .\n$$\n\nLet $N(a,b)$ be the largest valid dimension, with the value $\\infty$ if the valid dimensions are unbounded.",
+      "id": "valid-dimensions-and-N",
+      "lean_fragment": "def JavaheriCyclicArrangement.validDimensions (a b : ℝ) : Set ℕ :=\n  {n : ℕ | 1 ≤ n ∧ ∀ x : Fin n → ℝ,\n    (∀ i : Fin n, 0 ≤ x i) → JavaheriCyclicArrangement.arrangementInequality a b n x}\n\n/-- The least upper bound of the valid dimensions in the extended naturals. -/\ndef JavaheriCyclicArrangement.IsN (a b : ℝ) (N : ℕ∞) : Prop :=\n  IsLUB ((fun n : ℕ => (n : ℕ∞)) '' JavaheriCyclicArrangement.validDimensions a b) N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N^*(a,b)=\\max\\left\\{n\\in\\mathbb{Z}_{\\ge 1}\\mid\nn=1\\ \\text{or}\\ (a+b-1)^2\\le 8ab\\sin^2\\!\\left(\\frac{\\pi}{n}\\right)\n\\right\\}.",
+      "id": "threshold-and-N-star",
+      "lean_fragment": "def JavaheriCyclicArrangement.thresholdDimensions (a b : ℝ) : Set ℕ :=\n  {n : ℕ | 1 ≤ n ∧\n    (n = 1 ∨ (a + b - 1) ^ 2 ≤ 8 * a * b * (Real.sin (Real.pi / (n : ℝ))) ^ 2)}\n\n/-- The threshold maximum is a greatest element of the threshold set. -/\ndef JavaheriCyclicArrangement.IsNStar (a b : ℝ) (Nstar : ℕ) : Prop :=\n  IsGreatest (JavaheriCyclicArrangement.thresholdDimensions a b) Nstar",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $N(a,b)=N^*(a,b)$ for every such pair $(a,b)$?",
+      "id": "universal-dimension-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (a : ℝ) (b : ℝ), 0 ≤ a → 0 ≤ b → a + b ≠ 1 →\n    (∃ (N : ℕ∞) (Nstar : ℕ),\n      JavaheriCyclicArrangement.IsN a b N ∧ JavaheriCyclicArrangement.IsNStar a b Nstar) ∧\n    ∀ (N : ℕ∞) (Nstar : ℕ),\n      JavaheriCyclicArrangement.IsN a b N →\n      JavaheriCyclicArrangement.IsNStar a b Nstar →\n      N = (Nstar : ℕ∞)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c3016e45067a1248fdc828c4ef7e48a66c59f7f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the fixed cyclic inequality and represents the two dimension extrema by their defining order properties. The equality asserts the full affirmative conjecture.",
+      "credit": "Mohammad Javaheri posed Conjecture 1.3 in arXiv:2610.33653v1 (2026) and proved the upper bound in Theorem 1.2. TrureTuring later supplied the refutation through JavaheriArrangementDimensionRefutation.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "The second variation at constant tuples gives a necessary dimension bound for global validity. The conjecture asks whether this bound gives the exact largest valid dimension for each allowed parameter pair.",
+      "statement": "Let $a,b\\ge 0$ be real with $a+b\\ne 1$, and set $c=(a+b+1)/2$. A positive integer $n$ is valid for $(a,b)$ if every tuple $x_1,\\dots,x_n\\ge 0$ satisfies\n\n$$\n\\left(\\sum_{i=1}^{n}x_i\\right)\n\\left(\\sum_{i=1}^{n}x_i^a x_{i+1}^b\\right)\n\\le \\left(\\sum_{i=1}^{n}x_i^c\\right)^2 .\n$$\n\nLet $N(a,b)$ be the largest valid dimension, with the value $\\infty$ if the valid dimensions are unbounded. Set\n\n$$\nN^*(a,b)=\\max\\left\\{n\\in\\mathbb{Z}_{\\ge 1}\\mid\nn=1\\ \\text{or}\\ (a+b-1)^2\\le 8ab\\sin^2\\!\\left(\\frac{\\pi}{n}\\right)\n\\right\\}.\n$$\n\nIs $N(a,b)=N^*(a,b)$ for every such pair $(a,b)$?",
+      "title": "Javaheri’s cyclic arrangement conjecture on the largest valid dimension"
+    },
+    "zh": {
+      "contribution": "Lean 目标用循环后继和实数幂表示式 (1.1)，用最小上界和最大元素刻画两个维数，并断言两个维数对每对允许的参数相等。",
+      "credit": "Mohammad Javaheri 在 arXiv:2610.33653v1（2026）提出猜想 1.3，并在定理 1.2 证明阈值上界。TrureTuring 后续在固定提交 837f9c718ae0607cf45876459311ba4677717d22 中以 JavaheriArrangementDimensionRefutation.result 给出否证。",
+      "motivation": "对常值元组作二阶变分给出不等式全局成立的必要维数上界。猜想询问这个上界是否对每一组允许的参数都给出确切的最大有效维数。",
+      "statement": "设实数 $a,b\\ge 0$ 且 $a+b\\ne 1$，令 $c=(a+b+1)/2$。若对所有非负实数组 $x_1,\\dots,x_n$ 都有下式，就称正整数 $n$ 是 $(a,b)$ 的有效维数。\n\n$$\n\\left(\\sum_{i=1}^{n}x_i\\right)\n\\left(\\sum_{i=1}^{n}x_i^a x_{i+1}^b\\right)\n\\le \\left(\\sum_{i=1}^{n}x_i^c\\right)^2 .\n$$\n\n令 $N(a,b)$ 为最大有效维数。当有效维数无界时取 $\\infty$。定义\n\n$$\nN^*(a,b)=\\max\\left\\{n\\in\\mathbb{Z}_{\\ge 1}\\mid\nn=1\\ \\text{ 或 }\\ (a+b-1)^2\\le 8ab\\sin^2\\!\\left(\\frac{\\pi}{n}\\right)\n\\right\\}.\n$$\n\n对每一对满足条件的 $(a,b)$，是否都有 $N(a,b)=N^*(a,b)$？",
+      "title": "Javaheri 循环排列不等式的最大维数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-094605-F170-JavaheriCyclicArrangementDimension",
+  "review_scope": {
+    "boundary_cases": "Dimension one is valid and explicitly belongs to the threshold set. The axis cases use 0⁰=1 and N*=1 for admitted parameters. The threshold comparison is weak, and the line a+b=1 is excluded.",
+    "correspondence": {
+      "conclusion": "Both extremum specifications are realized and their values coincide for every admitted pair, which is the universal equality in Conjecture 1.3.",
+      "correspondence": "The Lean formula has the product, powers, cyclic order and direction in (1.1). Discreteness and the nonempty bounded dimension sets identify the named maxima with the Lean order predicates on the source domain.",
+      "definitions": "Equation (1.1) uses cyclic succession, distinct roles for powers a and b, and c=(a+b+1)/2. The target takes the least upper bound of valid dimensions and the greatest dimension within the sine threshold.",
+      "hypotheses": "Take any real a,b≥0 with a+b≠1. A candidate positive dimension is valid exactly when the formula holds for every ordered nonnegative real tuple of that dimension.",
+      "reviewer": "site-review-FnY0tDTfxbM8m7LmsSWH96xSvWH8kAvXtguKN03RoAQ",
+      "scope": "The proposition covers all of Conjecture 1.3. Theorem 1.2 gives the upper bound. The four-variable square-root triangle prediction in §8 has a separate Lean4Human problem.",
+      "source_statement": "Mohammad Javaheri, arXiv:2610.33653v1, §1, p. 2, Conjecture 1.3. Equation (1.1) and N are defined on p. 1. Theorem 1.2 defines N* on p. 2."
+    },
+    "dependencies": "Mathlib supplies finite sums, real powers and sine, cyclic rotation and order predicates. Equation (1.1), Theorem 1.2 and Proposition 4.1 supply the mathematical correspondence. The proof submission cites a pinned TrureTuring theorem.",
+    "domains": "The parameters and entries are real. Fin n indexes ordered tuples for positive natural n. The valid supremum is in the extended naturals and the finite threshold maximum is in the naturals.",
+    "nonvacuity": "Both dimension sets contain one. The threshold eventually fails as the sine term tends to zero and the left side is positive. The equality at (1,1) and the violation at (6,1) concern admitted pairs.",
+    "preparer": "site-publication-0c3016e45067a1248fdc828c4ef7e48a66c59f7f",
+    "reviewer": "site-review-FnY0tDTfxbM8m7LmsSWH96xSvWH8kAvXtguKN03RoAQ",
+    "source_sha256": "fc65db23101679303f41a462fa5880021c9d06747de1cd2984f588ee38eb03c2",
+    "target_digest": "15ca439a143dcae1aae4f4bb950b2238841f3119729b6cee69bb10d7e2b93731"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Javaheri"
+    ],
+    "locator": "§1, p. 2, Conjecture 1.3. The threshold is defined in Theorem 1.2 on p. 2. Inequality (1.1) and the definition of N(a,b) are on p. 1.",
+    "path": "README.md",
+    "prior_credit": "Mohammad Javaheri posed Conjecture 1.3 and established the threshold upper bound in Theorem 1.2. TrureTuring gives a Lean refutation at (a,b) = (6,1), where the threshold maximum is 3 and the positive cyclic triple (6,5,5) violates (1.1).",
+    "revision": "0c3016e45067a1248fdc828c4ef7e48a66c59f7f",
+    "sha256": "fc65db23101679303f41a462fa5880021c9d06747de1cd2984f588ee38eb03c2"
+  },
+  "source_digest": "fc65db23101679303f41a462fa5880021c9d06747de1cd2984f588ee38eb03c2",
+  "sources": {
+    "README.md": {
+      "sha256": "fc65db23101679303f41a462fa5880021c9d06747de1cd2984f588ee38eb03c2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.Data.ENat.Basic\nimport Mathlib.Logic.Equiv.Fin.Rotate\nimport Mathlib.Order.Bounds.Defs\n\nopen Set\nopen scoped BigOperators\n\n/-- The exponent on the right side of (1.1). -/\nnoncomputable def JavaheriCyclicArrangement.c (a b : ℝ) : ℝ := (a + b + 1) / 2\n\n/-- Inequality (1.1) on a tuple in its given cyclic order. -/\ndef JavaheriCyclicArrangement.arrangementInequality\n    (a b : ℝ) (n : ℕ) (x : Fin n → ℝ) : Prop :=\n  (∑ i : Fin n, x i) *\n      (∑ i : Fin n, Real.rpow (x i) a * Real.rpow (x (finRotate n i)) b) ≤\n    (∑ i : Fin n, Real.rpow (x i) (JavaheriCyclicArrangement.c a b)) ^ 2\n\n/-- Positive dimensions in which (1.1) holds for every nonnegative tuple. -/\ndef JavaheriCyclicArrangement.validDimensions (a b : ℝ) : Set ℕ :=\n  {n : ℕ | 1 ≤ n ∧ ∀ x : Fin n → ℝ,\n    (∀ i : Fin n, 0 ≤ x i) → JavaheriCyclicArrangement.arrangementInequality a b n x}\n\n/-- The least upper bound of the valid dimensions in the extended naturals. -/\ndef JavaheriCyclicArrangement.IsN (a b : ℝ) (N : ℕ∞) : Prop :=\n  IsLUB ((fun n : ℕ => (n : ℕ∞)) '' JavaheriCyclicArrangement.validDimensions a b) N\n\n/-- Theorem 1.2's sine threshold, including the explicit exception at dimension one. -/\ndef JavaheriCyclicArrangement.thresholdDimensions (a b : ℝ) : Set ℕ :=\n  {n : ℕ | 1 ≤ n ∧\n    (n = 1 ∨ (a + b - 1) ^ 2 ≤ 8 * a * b * (Real.sin (Real.pi / (n : ℝ))) ^ 2)}\n\n/-- The threshold maximum is a greatest element of the threshold set. -/\ndef JavaheriCyclicArrangement.IsNStar (a b : ℝ) (Nstar : ℕ) : Prop :=\n  IsGreatest (JavaheriCyclicArrangement.thresholdDimensions a b) Nstar\n\n/-- Javaheri's Conjecture 1.3, including existence of the specified extrema. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a : ℝ) (b : ℝ), 0 ≤ a → 0 ≤ b → a + b ≠ 1 →\n    (∃ (N : ℕ∞) (Nstar : ℕ),\n      JavaheriCyclicArrangement.IsN a b N ∧ JavaheriCyclicArrangement.IsNStar a b Nstar) ∧\n    ∀ (N : ℕ∞) (Nstar : ℕ),\n      JavaheriCyclicArrangement.IsN a b N →\n      JavaheriCyclicArrangement.IsNStar a b Nstar →\n      N = (Nstar : ℕ∞)\n",
+    "state": "preparing",
+    "target_digest": "15ca439a143dcae1aae4f4bb950b2238841f3119729b6cee69bb10d7e2b93731"
+  },
+  "target_id": "proposition"
+}

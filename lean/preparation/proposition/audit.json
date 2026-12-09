@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes a=0, b=0 and their intersection. The line a+b=1 lies outside the cited conjecture's domain.",
+      "clause": "parameters-and-exponent",
+      "conclusion": "The exponent on every summand in the right-hand power sum is c(a,b), as in (1.1).",
+      "definitions": "The source defines c=(a+b+1)/2 in §1 on p. 1. The Lean definition adds the real parameters and one, then divides by two in ℝ.",
+      "dependencies": "Division by the constant 2 takes place in the reals. For admitted parameters c≥1/2, which determines the all-zero case.",
+      "hypotheses": "The target binds a and b in ℝ and requires 0 ≤ a, 0 ≤ b and a+b ≠ 1. These conditions apply to the entire comparison of extrema.",
+      "nonvacuity": "At the allowed pair (6,1) the formula yields c=4. The allowed pair (1,1) gives c=3/2.",
+      "quantifiers": "Conjecture 1.3 ranges over every ordered pair of real parameters meeting its three conditions. The same c is used in each dimension at that pair.",
+      "scope_and_credit": "Mohammad Javaheri introduces c on p. 1 and states the parameter restrictions for Conjecture 1.3 on p. 2 of arXiv:2610.33653v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the successor is the coordinate itself. At n=2 both directed adjacent pairs occur in the cyclic sum.",
+      "clause": "cyclic-inequality",
+      "conclusion": "The product of the first two sums is on the left of ≤ and the square of the c-power sum is on the right, as in (1.1).",
+      "definitions": "The first factor sums the coordinates. The second sums the product of the a-power at i and the b-power at its cyclic successor. The right-hand square applies to the whole c-power sum.",
+      "dependencies": "Mathlib supplies the finite sums, Real.rpow and finRotate. The latter adds one modulo n and wraps to the first index.",
+      "hypotheses": "The tuple consists of real coordinates and validity requires them all to be nonnegative. Index zero in Fin n represents x₁.",
+      "nonvacuity": "Every positive constant tuple gives equality since 1+a+b=2c. At (a,b)=(6,1), the cyclic triple (6,5,5) gives strict violation.",
+      "quantifiers": "At each positive dimension the sums range over all n coordinates. The enclosing validity predicate universally quantifies over the tuples.",
+      "scope_and_credit": "This is Javaheri's equation (1.1) on p. 1. Theorem 1.6 studies a separate assertion that permits a chosen rearrangement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the all-zero tuple both sides vanish because the first sum is zero and c>0. A zero base with zero exponent in an adjacent product contributes one.",
+      "clause": "cyclic-order-and-zero-powers",
+      "conclusion": "The last directed term connects the last coordinate to the first. A zero exponent contributes one, which gives the coordinate-axis simplification used in Remark 1.5.",
+      "definitions": "The frozen README specifies x_{n+1}=x₁ and 0⁰=1. In Lean finRotate gives the cyclic shift and Real.rpow at exponent zero gives one.",
+      "dependencies": "Mathlib's Real.rpow_zero gives the power convention and finRotate supplies the exact directed cycle on the index type.",
+      "hypotheses": "The validity predicate requires positive dimensions, so the successor acts on a nonempty index type. The weak hypotheses allow zero coordinates and zero parameters.",
+      "nonvacuity": "At a=0, b=2 and n=2, the allowed tuple (1,0) gives adjacent sum one from the wrap term, exercising both the zero coordinate and zero exponent.",
+      "quantifiers": "Every ordered nonnegative tuple in a positive dimension is eligible. Zero may occur at any coordinate or as either allowed exponent parameter.",
+      "scope_and_credit": "Javaheri specifies indices modulo n on p. 1 and uses the zero-exponent simplification in Remark 1.5. The frozen README makes that convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar identity gives equality at n=1, including x₁=0. Dimension zero is excluded. The ∞ convention is represented by the top element of ℕ∞.",
+      "clause": "valid-dimensions-and-N",
+      "conclusion": "A finite least upper bound k bounds all valid dimensions, and omitting k would leave k−1 as a smaller bound for the nonempty positive set. An unbounded set has least upper bound ∞.",
+      "definitions": "IsN is the least upper bound of the valid positive dimensions canonically embedded in ℕ∞. A finite least upper bound of a nonempty set of natural dimensions is its largest member.",
+      "dependencies": "Equation (1.1) defines membership. The discrete order on ℕ and its embedding in ℕ∞ identify the finite least upper bound with the maximum.",
+      "hypotheses": "Set membership requires 1 ≤ n and nonnegativity at every coordinate. Proposition 4.1 gives finiteness of the valid dimensions at the admitted pairs.",
+      "nonvacuity": "Dimension one is valid at every admitted pair. The value N(1,1)=8 in Theorem 1.1 illustrates a higher maximum.",
+      "quantifiers": "An eligible natural n is valid precisely when every function Fin n → ℝ whose coordinates are nonnegative satisfies (1.1). The upper-bound predicate ranges over the entire valid set.",
+      "scope_and_credit": "Javaheri defines N immediately after (1.1) on p. 1 and proves finiteness and descent in Proposition 4.1 on p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one enters independently of the trigonometric test. When ab=0 the positive left side excludes every n≥2, giving N*=1.",
+      "clause": "threshold-and-N-star",
+      "conclusion": "Nstar must belong to the threshold set and dominate every member. The weak inequality retains threshold equality cases.",
+      "definitions": "The disjunction includes n=1. For n≥2, membership is exactly (a+b−1)² ≤ 8ab sin²(π/n). The denominator is real and the greatest element is natural.",
+      "dependencies": "The limit sin(π/n)→0 and the fixed positive left side make the set finite. Its membership at dimension one gives existence of a greatest element.",
+      "hypotheses": "The parameters satisfy a,b≥0 and a+b≠1. Every candidate dimension for the threshold is positive.",
+      "nonvacuity": "For (6,1), n=3 meets the threshold at equality, 36=48·3/4. For n≥4 the right side is at most 24, so the maximum is 3.",
+      "quantifiers": "The threshold ranges over all natural dimensions subject to 1 ≤ n at a fixed pair. IsGreatest requires membership and compares with every dimension in that set.",
+      "scope_and_credit": "Theorem 1.2 on p. 2 defines this threshold and establishes N≤N*. Javaheri states the global equality in Conjecture 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin and other admitted points on the axes are included. There N*=1 and the conjecture requires N to equal one in ℕ∞.",
+      "clause": "universal-dimension-identity",
+      "conclusion": "The Lean proposition asserts that both extrema exist and their values are equal. Existence and uniqueness identify this with the affirmative universal equality in the source.",
+      "definitions": "The first extremum belongs to ℕ∞ and the second to ℕ. Coercing the latter to ℕ∞ puts both values in the same ordered type.",
+      "dependencies": "Uniqueness of least upper bounds and greatest elements justifies the quantified specification. Proposition 4.1 gives finiteness of N on this domain.",
+      "hypotheses": "The antecedents are a,b≥0 and a+b≠1. In the comparison each value satisfies the defining least-upper-bound or greatest-element property.",
+      "nonvacuity": "Dimension one makes both sets nonempty. The threshold set is bounded, and the valid set has a least upper bound in ℕ∞, so missing extrema cannot make the equality vacuous.",
+      "quantifiers": "The outer universal quantifier covers both real parameters. Each admitted pair requires a pair of extrema and equality for every N and Nstar satisfying their predicates.",
+      "scope_and_credit": "Mohammad Javaheri posed Conjecture 1.3. TrureTuring later refuted the full universal statement. The §8 four-variable prediction has its own declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "928c00f1a48b7c88acf35877b770c2afd05732f3bf90a11fbafdc851a910d5ef",
+  "repository": "lean4human/L4H-20261209-094605-F170-JavaheriCyclicArrangementDimension",
+  "reviewer_operation": "site-review-FnY0tDTfxbM8m7LmsSWH96xSvWH8kAvXtguKN03RoAQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In arXiv:2610.33653v1, p. 1 defines c, cyclic indexing, inequality (1.1), and N from universal validity. Theorem 1.2 on p. 2 defines N* with the one-dimensional exception and the weak sine test. Conjecture 1.3 on the same page asks for equality for all real a,b≥0 with a+b≠1. The frozen manuscript and Lean cover every clause. Fin n labels the coordinates in order, finRotate takes the cyclic successor, and Real.rpow implements the convention implicit in the paper's zero-exponent simplification. Dimension one belongs to both sets. Proposition 4.1 makes N finite on the stated domain, and a finite least upper bound of a nonempty set of natural dimensions is its greatest element. The sine term tends to zero in the threshold test, so the positive left side bounds N*. Existence and uniqueness make the explicit extremal equality the full conjecture. Javaheri provides the upper bound and formulates the equality. TrureTuring supplies the pinned refutation. Section 8's four-variable biconditional has a separate target.",
+  "source_digest": "fc65db23101679303f41a462fa5880021c9d06747de1cd2984f588ee38eb03c2",
+  "target_id": "proposition"
+}
